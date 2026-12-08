@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Juan's Details | Instant Quote — Albuquerque, NM</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #0b0f0e; color: #f3f4f6; line-height: 1.5; padding-bottom: 40px; }
+    .promo-bar { background: linear-gradient(90deg, #059669, #10b981); color: #042f2e; text-align: center; padding: 10px 14px; font-weight: 800; font-size: 13px; letter-spacing: 0.4px; }
+    .container { max-width: 480px; margin: 0 auto; padding: 18px 16px; }
+    header { text-align: center; padding: 18px 0 22px; border-bottom: 1px solid #1f2937; }
+    .badge { display: inline-block; background: #064e3b; color: #34d399; font-size: 12px; font-weight: 700; padding: 4px 12px; border-radius: 999px; margin-bottom: 10px; }
+    h1 { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; color: #ffffff; }
+    .subtitle { color: #9ca3af; font-size: 14px; margin-top: 6px; }
+    .card { background: #141a18; border: 1px solid #24302c; border-radius: 16px; padding: 18px; margin-top: 18px; }
+    .step-title { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: #34d399; font-weight: 800; margin-bottom: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .opt-btn { background: #1c2421; border: 2px solid #2a3632; color: #e5e7eb; padding: 12px 8px; border-radius: 12px; text-align: center; cursor: pointer; transition: 0.15s; font-weight: 700; font-size: 14px; }
+    .opt-btn span { display: block; font-size: 12px; font-weight: 500; color: #9ca3af; margin-top: 2px; }
+    .opt-btn.active { border-color: #10b981; background: #064e3b; color: #ffffff; }
+    .opt-btn.active span { color: #a7f3d0; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; background: #1c2421; border: 1px solid #2a3632; padding: 12px 14px; border-radius: 12px; margin-top: 10px; cursor: pointer; }
+    .toggle-row input { width: 20px; height: 20px; accent-color: #10b981; }
+    .price-box { background: linear-gradient(135deg, #064e3b, #022c22); border: 1px solid #10b981; border-radius: 16px; padding: 20px; text-align: center; margin-top: 20px; }
+    .price-label { font-size: 13px; color: #a7f3d0; font-weight: 600; }
+    .price-amount { font-size: 42px; font-weight: 900; color: #ffffff; margin: 4px 0; }
+    .price-note { font-size: 12px; color: #6ee7b7; }
+    .cta-btn { display: block; width: 100%; background: #10b981; color: #022c22; text-align: center; text-decoration: none; font-weight: 900; font-size: 17px; padding: 16px; border-radius: 14px; margin-top: 16px; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
+    .cta-btn:active { transform: scale(0.99); }
+    .copy-btn { display: block; width: 100%; background: transparent; border: 1px solid #374151; color: #9ca3af; text-align: center; font-size: 13px; font-weight: 600; padding: 10px; border-radius: 10px; margin-top: 10px; cursor: pointer; }
+    .gallery-title { font-size: 18px; font-weight: 800; margin: 28px 0 12px; color: #ffffff; }
+    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .gallery img { width: 100%; height: 150px; object-fit: cover; border-radius: 12px; border: 1px solid #24302c; background: #1c2421; }
+    .gallery img.wide { grid-column: span 2; height: 190px; }
+    footer { text-align: center; margin-top: 28px; color: #6b7280; font-size: 13px; }
+    footer a { color: #10b981; text-decoration: none; font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">🎄 HOLIDAY SPECIAL: $20 OFF ANY DETAIL UNTIL CHRISTMAS!</div>
+
+  <div class="container">
+    <header>
+      <div class="badge">📍 Albuquerque, NM • 7 Days a Week</div>
+      <h1>JUAN'S DETAILS</h1>
+      <p class="subtitle">Instant Price Estimator & Direct Text Booking • Free Estimates</p>
+    </header>
+
+    <div class="card">
+      <div class="step-title">1. Select Your Vehicle Size</div>
+      <div class="grid-3" id="vehicleGroup">
+        <div class="opt-btn active" data-val="0" data-name="Sedan / Coupe">Sedan<span>Standard</span></div>
+        <div class="opt-btn" data-val="20" data-name="SUV / Crossover">SUV<span>+$20</span></div>
+        <div class="opt-btn" data-val="35" data-name="Truck / 3-Row">Truck<span>+$35</span></div>
+      </div>
+
+      <div class="step-title" style="margin-top:18px;">2. Choose Package</div>
+      <div class="grid-2" id="packageGroup">
+        <div class="opt-btn active" data-val="110" data-name="Interior Detail">Interior Only<span>Starts at $110</span></div>
+        <div class="opt-btn" data-val="140" data-name="Interior + Exterior Wash">Interior + Wash<span>Starts at $140</span></div>
+      </div>
+
+      <div class="step-title" style="margin-top:18px;">3. Condition & Promo</div>
+      <label class="toggle-row">
+        <div>
+          <div style="font-weight:700; font-size:14px;">Extra Dirty or Pet Hair</div>
+          <div style="font-size:12px; color:#9ca3af;">Heavy stains, sand, or pet hair removal</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:#34d399; font-weight:700; font-size:13px;">+$25</span>
+          <input type="checkbox" id="petHair" />
+        </div>
+      </label>
+
+      <label class="toggle-row">
+        <div>
+          <div style="font-weight:700; font-size:14px;">🎄 Christmas $20 OFF Promo</div>
+          <div style="font-size:12px; color:#9ca3af;">Limited-time holiday discount applied</div>
+        </div>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="color:#34d399; font-weight:700; font-size:13px;">-$20</span>
+          <input type="checkbox" id="holidayPromo" checked />
+        </div>
+      </label>
+
+      <div class="step-title" style="margin-top:18px;">4. Preferred Time Slot (7 Days/Wk)</div>
+      <div class="grid-2" id="slotGroup">
+        <div class="opt-btn active" data-name="10:00 AM">10:00 AM<span>Morning Slot</span></div>
+        <div class="opt-btn" data-name="2:00 PM">2:00 PM<span>Afternoon Slot</span></div>
+      </div>
+
+      <div class="price-box">
+        <div class="price-label">YOUR ESTIMATED TOTAL</div>
+        <div class="price-amount" id="totalPrice">$90</div>
+        <div class="price-note" id="priceBreakdown">Interior Only • Sedan • Includes $20 Holiday OFF</div>
+      </div>
+
+      <a id="smsLink" class="cta-btn" href="#">💬 Text Juan This Quote</a>
+      <button class="copy-btn" id="copyBtn" type="button">Copy Quote Message</button>
+    </div>
+
+    <div class="gallery-title">Recent Albuquerque Details</div>
+    <div class="gallery">
+      <img src="truck.jpg" alt="Ford F-150 Exterior Detail" class="wide" />
+      <img src="focus.jpg" alt="Ford Focus Exterior Shine" />
+      <img src="interior1.jpg" alt="Clean SUV Interior" />
+      <img src="interior2.jpg" alt="Clean Front Cabin Detail" />
+      <img src="interior3.jpg" alt="Clean Sedan Interior" />
+    </div>
+
+    <footer>
+      <p><strong>Juan's Details</strong> • Albuquerque, NM 87107</p>
+      <p style="margin-top:4px;">Call or Text Direct: <a href="tel:+15054562140">(505) 456-2140</a></p>
+    </footer>
+  </div>
+
+  <script>
+    let vehiclePrice = 0, vehicleName = "Sedan / Coupe";
+    let pkgPrice = 110, pkgName = "Interior Detail";
+    let slotName = "10:00 AM";
+
+    const petHairEl = document.getElementById("petHair");
+    const promoEl = document.getElementById("holidayPromo");
+    const totalEl = document.getElementById("totalPrice");
+    const breakdownEl = document.getElementById("priceBreakdown");
+    const smsLinkEl = document.getElementById("smsLink");
+    const copyBtnEl = document.getElementById("copyBtn");
+
+    function setupGroup(groupId, callback) {
+      const btns = document.getElementById(groupId).querySelectorAll(".opt-btn");
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          btns.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          callback(btn);
+          updateQuote();
+        });
+      });
+    }
+
+    setupGroup("vehicleGroup", btn => {
+      vehiclePrice = Number(btn.dataset.val);
+      vehicleName = btn.dataset.name;
+    });
+
+    setupGroup("packageGroup", btn => {
+      pkgPrice = Number(btn.dataset.val);
+      pkgName = btn.dataset.name;
+    });
+
+    setupGroup("slotGroup", btn => {
+      slotName = btn.dataset.name;
+    });
+
+    petHairEl.addEventListener("change", updateQuote);
+    promoEl.addEventListener("change", updateQuote);
+
+    function getMessage() {
+      const pet = petHairEl.checked ? " + Pet Hair/Extra Dirty" : "";
+      const promo = promoEl.checked ? " (with $20 Holiday OFF)" : "";
+      const total = totalEl.textContent;
+      return `Hey Juan! I got an estimate on your page for my ${vehicleName}: ${pkgName}${pet} — around ${total}${promo}. Is the ${slotName} slot open soon?`;
+    }
+
+    function updateQuote() {
+      let total = pkgPrice + vehiclePrice;
+      if (petHairEl.checked) total += 25;
+      if (promoEl.checked) total -= 20;
+
+      totalEl.textContent = "$" + total;
+      let parts = [pkgName, vehicleName];
+      if (petHairEl.checked) parts.push("+$25 Pet/Dirty");
+      if (promoEl.checked) parts.push("-$20 Holiday OFF");
+      breakdownEl.textContent = parts.join(" • ");
+
+      const msg = getMessage();
+      smsLinkEl.href = "sms:+15054562140?body=" + encodeURIComponent(msg);
+    }
+
+    copyBtnEl.addEventListener("click", () => {
+      navigator.clipboard.writeText(getMessage());
+      copyBtnEl.textContent = "Copied! Paste into text to (505) 456-2140";
+      setTimeout(() => copyBtnEl.textContent = "Copy Quote Message", 2500);
+    });
+
+    updateQuote();
+  </script>
+</body>
+</html>
